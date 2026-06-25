@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>🎮 YassinePlay - Original Games</title>
+    <link rel="stylesheet" href="my_finel_project.css">
+    <link rel="icon" type="image/png" href="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRMSZbDlSOoOev5w5BKgm56VBICufvXwFr1xkc2G0a1Jw&s=10">
+</head>
+<body>
+
+    <!-- ============================================================
+    NAVBAR
+    ============================================================ -->
+    <nav class="navbar">
+        <div class="logo" onclick="goHome()">🎮 Yassine<span>Play</span></div>
+        <div class="nav-links">
+            <button onclick="goHome()">🏠 Home</button>
+            <button onclick="showAllGames()">🎮 All Games</button>
+            <button class="theme-toggle" onclick="toggleTheme()">🌓 Theme</button>
+            <div class="points-bar">
+                <span class="pts-label">⭐</span>
+                <span class="pts" id="pointsDisplay">0</span>
+                <button class="shop-btn" onclick="openShop()">🛒 Shop</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ============================================================
+    HERO
+    ============================================================ -->
+    <section class="hero">
+        <h1>🎯 100% Original Games</h1>
+        <p>Play, earn points, and buy awesome stuff!</p>
+        <div class="fun-stats">
+            <div><span id="gameCount">0</span>Games</div>
+            <div><span>🎮</span>100% Original</div>
+            <div><span>📱</span>All Devices</div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+    CONTROLS
+    ============================================================ -->
+    <div class="controls">
+        <input type="text" id="searchBar" placeholder="🔍 Search games..." />
+        <div class="filter-group">
+            <button class="active" data-filter="all">✨ All</button>
+            <button data-filter="action">⚔️ Action</button>
+            <button data-filter="puzzle">🧩 Puzzle</button>
+            <button data-filter="arcade">🎮 Arcade</button>
+            <button data-filter="sports">⚽ Sports</button>
+            <button data-filter="adventure">🏰 Adventure</button>
+            <button data-filter="strategy">🧠 Strategy</button>
+        </div>
+    </div>
+
+    <!-- ============================================================
+    GAME GRID
+    ============================================================ -->
+    <div class="game-grid" id="gameGrid"></div>
+
+    <!-- ============================================================
+    GAME PLAYER
+    ============================================================ -->
+    <div class="game-player" id="gamePlayer">
+        <div class="player-header">
+            <span class="game-name" id="playerGameName">🎮 Game Name</span>
+            <button class="close-player" onclick="closeGame()">✕ Close Game</button>
+        </div>
+        <div class="player-body">
+            <div class="game-container" id="gameContainer">
+                <span style="font-size:4rem; margin-bottom:15px;">🎮</span>
+                <p id="gameInstructions">Loading game...</p>
+                <canvas id="gameCanvas" width="800" height="450"></canvas>
+
+                <div class="gameover-modal" id="gameoverModal">
+                    <div class="gameover-box">
+                        <span class="go-icon" id="goIcon">🎉</span>
+                        <h2 id="goTitle">Game Over!</h2>
+                        <p class="go-score">Score: <span id="goScore">0</span></p>
+                        <p class="go-score" style="font-size:1rem; color:var(--accent);">⭐ +<span id="goPointsEarned">0</span> points</p>
+                        <div class="go-buttons">
+                            <button class="btn-play-again" onclick="playAgain()">🔄 Play Again</button>
+                            <button class="btn-cancel" onclick="cancelGame()">✕ Cancel</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================
+    SHOP MODAL
+    ============================================================ -->
+    <div class="shop-modal" id="shopModal">
+        <div class="shop-box">
+            <h2>🛒 Points Shop</h2>
+            <p class="sub">Spend your hard-earned points!</p>
+            <div class="balance">⭐ Balance: <span id="shopBalance">0</span></div>
+            <div id="shopItems">
+                <!-- Dynamically rendered -->
+            </div>
+            <button class="shop-close" onclick="closeShop()">✕ Close Shop</button>
+        </div>
+    </div>
+
+    <!-- ============================================================
+    TOAST
+    ============================================================ -->
+    <div class="toast" id="toast"></div>
+
+    <!-- ============================================================
+    FOOTER
+    ============================================================ -->
+    <footer>
+        <p>Made with ❤️ by <strong>Yassine</strong> • © 2026 YassinePlay • 100% Original Games</p>
+    </footer>
+
+    <script src="my_finel_project.js"></script>
+</body>
+</html>
